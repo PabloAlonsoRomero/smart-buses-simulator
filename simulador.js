@@ -1,6 +1,18 @@
 import 'dotenv/config';
 import { initializeApp } from "firebase/app";
 import { getDatabase, ref, set, get, onDisconnect, remove } from "firebase/database";
+import http from 'http';
+
+// TRUCO PARA RENDER: Crear un servidor web "fantasma"
+// Render exige que los Web Services gratuitos respondan en un puerto web.
+// Este mini-servidor no hace nada más que mantener vivo el proceso para que los camiones sigan moviéndose.
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('El simulador de Smart Buses esta corriendo en segundo plano activo.\n');
+}).listen(PORT, () => {
+  console.log(`Servidor fantasma activo en el puerto ${PORT} (Requisito para Render Free Tier)`);
+});
 
 const firebaseConfig = {
   apiKey: process.env.VITE_FIREBASE_API_KEY,
